@@ -1,0 +1,160 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.app-header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 20px 0;
+  
+  .app-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  
+  .app-subtitle {
+    font-size: 16px;
+    color: #666;
+    text-align: center;
+    margin: 0;
+  }
+}
+
+.app-main {
+  flex: 1;
+  background: white;
+  margin: 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.instructions {
+  padding: 30px 20px;
+  background: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+  
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 16px;
+  }
+  
+  ul {
+    list-style: none;
+    padding: 0;
+    
+    li {
+      padding: 8px 0;
+      color: #555;
+      position: relative;
+      padding-left: 24px;
+      
+      &::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: #28a745;
+        font-weight: bold;
+      }
+      
+      strong {
+        color: #333;
+      }
+    }
+  }
+}
+
+.app-footer {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 20px 0;
+  text-align: center;
+  
+  p {
+    margin: 4px 0;
+    color: #666;
+    font-size: 14px;
+    
+    a {
+      color: #007bff;
+      text-decoration: none;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app-header {
+    padding: 16px 0;
+    
+    .app-title {
+      font-size: 24px;
+    }
+    
+    .app-subtitle {
+      font-size: 14px;
+    }
+  }
+  
+  .app-main {
+    margin: 16px;
+    border-radius: 12px;
+  }
+  
+  .instructions {
+    padding: 20px 16px;
+    
+    h2 {
+      font-size: 18px;
+    }
+  }
+  
+  .app-footer {
+    padding: 16px 0;
+    
+    p {
+      font-size: 13px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: 12px 0;
+    
+    .app-title {
+      font-size: 20px;
+    }
+    
+    .app-subtitle {
+      font-size: 13px;
+    }
+  }
+  
+  .app-main {
+    margin: 12px;
+    border-radius: 8px;
+  }
+  
+  .instructions {
+    padding: 16px 12px;
+    
+    h2 {
+      font-size: 16px;
+    }
+  }
+}

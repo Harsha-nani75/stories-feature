@@ -1,0 +1,43 @@
+<div class="story-list-container">
+  <div class="story-list">
+    <!-- Add Story Button -->
+    <div class="story-item add-story" (click)="triggerFileInput()">
+      <div class="story-circle add-circle">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="story-label">Add Story</span>
+    </div>
+
+    <!-- Existing Stories -->
+    <div 
+      *ngFor="let story of stories; let i = index" 
+      class="story-item"
+      (click)="openStoryViewer(i)"
+    >
+      <div class="story-circle">
+        <img [src]="story.imageData" [alt]="'Story ' + (i + 1)" />
+        <div class="story-time">{{ getTimeRemaining(story) }}</div>
+      </div>
+      <span class="story-label">Story {{ i + 1 }}</span>
+    </div>
+  </div>
+
+  <!-- Hidden file input -->
+  <input 
+    type="file" 
+    id="story-image-input" 
+    accept="image/*" 
+    (change)="onFileSelected($event)"
+    style="display: none;"
+  />
+
+  <!-- Story Viewer Modal -->
+  <app-story-viewer 
+    *ngIf="showViewer"
+    [stories]="stories"
+    [initialIndex]="selectedStoryIndex"
+    (close)="closeStoryViewer()"
+  ></app-story-viewer>
+</div>
